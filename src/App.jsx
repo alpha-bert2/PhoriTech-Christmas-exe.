@@ -98,6 +98,22 @@ function App() {
     return () => clearTimeout(timer);
   }, [progress, stage]);
 
+  async function startExperience() {
+  const audio = audioRef.current;
+
+  if (audio && audio.paused) {
+    try {
+      audio.volume = 0.5;
+      await audio.play();
+      setMusicPlaying(true);
+    } catch (error) {
+      console.error("Music could not start:", error);
+    }
+  }
+
+  setStage("gift");
+}
+
   return (
     <main className={`app theme-${type}`}>
       <div className="snow" aria-hidden="true">
@@ -178,8 +194,7 @@ function App() {
           <p>
             Someone has prepared something special just for you.
           </p>
-
-          <button onClick={() => setStage("gift")}>
+          <button onClick={startExperience}>
             Discover Your Surprise ✨
           </button>
         </section>
